@@ -1,0 +1,332 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: #15202b;
+  color: #fff;
+  min-width: 360px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.container {
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #38444d;
+}
+
+header h1 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  color: #8899a6;
+  font-size: 13px;
+}
+
+/* Status Section */
+#status-section {
+  margin-bottom: 20px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.status.idle {
+  background: #192734;
+  color: #8899a6;
+}
+
+.status.scanning {
+  background: #1d3a4d;
+  color: #1da1f2;
+}
+
+.status.complete {
+  background: #1d3a25;
+  color: #17bf63;
+}
+
+.status.error {
+  background: #3d1f1f;
+  color: #e0245e;
+}
+
+#progress-container {
+  margin-top: 12px;
+}
+
+.progress-bar {
+  height: 6px;
+  background: #38444d;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #1da1f2, #1a91da);
+  border-radius: 3px;
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  display: block;
+  text-align: center;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #8899a6;
+}
+
+/* Controls */
+#controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 9999px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  transform: scale(1.02);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn.primary {
+  background: #1da1f2;
+  color: #fff;
+}
+
+.btn.primary:hover {
+  background: #1a91da;
+}
+
+.btn.danger {
+  background: #e0245e;
+  color: #fff;
+}
+
+.btn.danger:hover {
+  background: #c81e52;
+}
+
+.btn.warning {
+  background: #ffad1f;
+  color: #15202b;
+}
+
+.btn.warning:hover {
+  background: #e69d1a;
+}
+
+.btn.small {
+  padding: 8px 16px;
+  font-size: 13px;
+  flex: 0 0 auto;
+}
+
+.btn.ghost {
+  background: transparent;
+  border: 1px solid #38444d;
+  color: #fff;
+}
+
+.btn.ghost:hover {
+  background: #192734;
+}
+
+/* Results Section */
+#results-section {
+  margin-bottom: 16px;
+}
+
+.results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.results-header h2 {
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge {
+  background: #e0245e;
+  color: #fff;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+}
+
+.results-list {
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid #38444d;
+  border-radius: 12px;
+}
+
+.user-item {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border-bottom: 1px solid #38444d;
+  transition: background 0.2s ease;
+}
+
+.user-item:last-child {
+  border-bottom: none;
+}
+
+.user-item:hover {
+  background: #192734;
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 12px;
+  object-fit: cover;
+  background: #38444d;
+}
+
+.user-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.user-name {
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-handle {
+  color: #8899a6;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.unfollow-btn {
+  padding: 6px 14px;
+  background: transparent;
+  border: 1px solid #e0245e;
+  color: #e0245e;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.unfollow-btn:hover {
+  background: #e0245e;
+  color: #fff;
+}
+
+.unfollow-btn.unfollowed {
+  border-color: #38444d;
+  color: #8899a6;
+  cursor: default;
+}
+
+/* Error Section */
+#error-section {
+  margin-bottom: 16px;
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #3d1f1f;
+  border-radius: 12px;
+  color: #e0245e;
+  font-size: 13px;
+}
+
+/* Footer */
+footer {
+  border-top: 1px solid #38444d;
+  padding-top: 12px;
+}
+
+.note {
+  text-align: center;
+  font-size: 11px;
+  color: #8899a6;
+}
+
+/* Utility */
+.hidden {
+  display: none !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #192734;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #38444d;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4a5568;
+}

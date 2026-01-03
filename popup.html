@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twitter Unfollow</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔍 Unfollow Scanner</h1>
+      <p class="subtitle">Find users who don't follow you back</p>
+    </header>
+
+    <div id="status-section">
+      <div id="status" class="status idle">
+        <span class="status-icon">⏸️</span>
+        <span class="status-text">Ready to scan</span>
+      </div>
+      <div id="progress-container" class="hidden">
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <span id="progress-text" class="progress-text">0 / 0</span>
+      </div>
+    </div>
+
+    <div id="controls">
+      <button id="scan-btn" class="btn primary">
+        <span class="btn-icon">▶️</span>
+        Start Scan
+      </button>
+      <button id="stop-btn" class="btn danger hidden">
+        <span class="btn-icon">⏹️</span>
+        Stop
+      </button>
+    </div>
+
+    <div id="results-section" class="hidden">
+      <div class="results-header">
+        <h2>Non-Followers <span id="count" class="badge">0</span></h2>
+        <button id="unfollow-all-btn" class="btn warning small">
+          Unfollow All
+        </button>
+      </div>
+      <div id="results-list" class="results-list"></div>
+    </div>
+
+    <div id="error-section" class="hidden">
+      <div class="error-message">
+        <span class="error-icon">⚠️</span>
+        <span id="error-text"></span>
+      </div>
+    </div>
+
+    <footer>
+      <p class="note">⚡ Rate-limited to avoid account restrictions</p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
